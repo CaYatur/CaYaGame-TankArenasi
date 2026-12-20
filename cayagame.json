@@ -1,0 +1,313 @@
+{
+  "$schema": "https://game.cayadev.com/schema/cayagame-1.json",
+  "format": 1,
+  "id": "tank-arenasi",
+  "version": "1.0.0",
+  "name": {
+    "tr": "Tank Arenası",
+    "en": "Tank Arena"
+  },
+  "summary": {
+    "tr": "Yukarıdan bakışlı tank savaşı: seken mermiler, kırılan duvarlar, 4 sınıf, botlar ve 8 kişilik çevrimiçi odalar.",
+    "en": "Top-down tank battles with bouncing shells, breakable walls, 4 classes, bots and online rooms for up to 8 players."
+  },
+  "descriptionFiles": {
+    "tr": "README.tr.md",
+    "en": "README.en.md"
+  },
+  "genre": "Aksiyon",
+  "tags": [
+    "aksiyon",
+    "tank",
+    "çok oyunculu",
+    "arena",
+    "nişancı"
+  ],
+  "languages": {
+    "default": "tr",
+    "supported": [
+      "tr",
+      "en"
+    ],
+    "files": "locales/{lang}.json"
+  },
+  "root": ".",
+  "entry": "index.html",
+  "multiplayer": {
+    "mode": "optional",
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "publicRooms": true,
+    "privateRooms": true,
+    "quickJoin": true,
+    "lobby": "hub",
+    "chat": true,
+    "spectators": false,
+    "lateJoin": true,
+    "modes": [
+      {
+        "id": "ffa",
+        "name": {
+          "tr": "Herkes tek",
+          "en": "Free for all"
+        },
+        "maxPlayers": 8
+      },
+      {
+        "id": "team",
+        "name": {
+          "tr": "Takım savaşı",
+          "en": "Team battle"
+        },
+        "maxPlayers": 8
+      },
+      {
+        "id": "zone",
+        "name": {
+          "tr": "Bölge kontrolü",
+          "en": "Zone control"
+        },
+        "maxPlayers": 8
+      },
+      {
+        "id": "waves",
+        "name": {
+          "tr": "Dalga",
+          "en": "Waves"
+        },
+        "maxPlayers": 8
+      }
+    ]
+  },
+  "identity": {
+    "nameField": true,
+    "avatarField": true,
+    "defaultAvatar": "assets/img/avatar.png"
+  },
+  "leaderboards": [
+    {
+      "id": "kills",
+      "name": {
+        "tr": "Toplam vuruş",
+        "en": "Total kills"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 10000000
+    },
+    {
+      "id": "wins",
+      "name": {
+        "tr": "Galibiyet",
+        "en": "Wins"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 1000000
+    },
+    {
+      "id": "waves",
+      "name": {
+        "tr": "En uzun dalga",
+        "en": "Longest wave"
+      },
+      "order": "desc",
+      "format": "integer",
+      "min": 0,
+      "max": 1000
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first-blood",
+      "name": {
+        "tr": "İlk kan",
+        "en": "First blood"
+      },
+      "description": {
+        "tr": "Bir tankı vur.",
+        "en": "Destroy a tank."
+      },
+      "hidden": false
+    },
+    {
+      "id": "first-win",
+      "name": {
+        "tr": "İlk zafer",
+        "en": "First victory"
+      },
+      "description": {
+        "tr": "Bir maç kazan.",
+        "en": "Win a match."
+      },
+      "hidden": false
+    },
+    {
+      "id": "ricochet-kill",
+      "name": {
+        "tr": "Bilardo ustası",
+        "en": "Trick shot"
+      },
+      "description": {
+        "tr": "Seken bir mermiyle vur.",
+        "en": "Destroy a tank with a bounced shell."
+      },
+      "hidden": false
+    },
+    {
+      "id": "wall-breaker",
+      "name": {
+        "tr": "Yıkım ekibi",
+        "en": "Demolition crew"
+      },
+      "description": {
+        "tr": "Toplam 50 duvar ya da sandık kır.",
+        "en": "Break 50 walls or crates in total."
+      },
+      "hidden": false
+    },
+    {
+      "id": "triple",
+      "name": {
+        "tr": "Üçlü vuruş",
+        "en": "Triple kill"
+      },
+      "description": {
+        "tr": "Birkaç saniye içinde üç tank vur.",
+        "en": "Destroy three tanks within a few seconds."
+      },
+      "hidden": false
+    },
+    {
+      "id": "untouchable",
+      "name": {
+        "tr": "Dokunulmaz",
+        "en": "Untouchable"
+      },
+      "description": {
+        "tr": "Hiç ölmeden bir maç kazan.",
+        "en": "Win a match without dying."
+      },
+      "hidden": false
+    },
+    {
+      "id": "wave-5",
+      "name": {
+        "tr": "Siper",
+        "en": "Dug in"
+      },
+      "description": {
+        "tr": "Dalga kipinde 5. dalgaya ulaş.",
+        "en": "Reach wave 5 in Waves."
+      },
+      "hidden": false
+    },
+    {
+      "id": "wave-10",
+      "name": {
+        "tr": "Kale gibi",
+        "en": "Fortress"
+      },
+      "description": {
+        "tr": "Dalga kipinde 10. dalgaya ulaş.",
+        "en": "Reach wave 10 in Waves."
+      },
+      "hidden": true
+    },
+    {
+      "id": "all-classes",
+      "name": {
+        "tr": "Her tankın ustası",
+        "en": "Master of tanks"
+      },
+      "description": {
+        "tr": "Dört sınıfın her biriyle en az bir maç kazan.",
+        "en": "Win at least one match with each of the four classes."
+      },
+      "hidden": false
+    },
+    {
+      "id": "online-win",
+      "name": {
+        "tr": "Arenanın yıldızı",
+        "en": "Arena star"
+      },
+      "description": {
+        "tr": "Çevrimiçi bir maç kazan.",
+        "en": "Win an online match."
+      },
+      "hidden": false
+    },
+    {
+      "id": "zone-hold",
+      "name": {
+        "tr": "Bayrak direği",
+        "en": "Flag pole"
+      },
+      "description": {
+        "tr": "Tek maçta 30 saniye bölgede kal.",
+        "en": "Stay in the zone for 30 seconds in one match."
+      },
+      "hidden": false
+    },
+    {
+      "id": "collector",
+      "name": {
+        "tr": "Koleksiyoncu",
+        "en": "Collector"
+      },
+      "description": {
+        "tr": "Yedi güçlendiricinin hepsini topla.",
+        "en": "Pick up all seven power-ups."
+      },
+      "hidden": true
+    }
+  ],
+  "cloudSave": true,
+  "media": {
+    "icon": "assets/img/icon-512.png",
+    "cover": "assets/img/cover.png",
+    "accent": "#dc2626"
+  },
+  "display": {
+    "orientation": "landscape",
+    "background": "#06080d"
+  },
+  "input": [
+    "keyboard",
+    "mouse",
+    "gamepad",
+    "touch"
+  ],
+  "permissions": [
+    "fullscreen",
+    "gamepad"
+  ],
+  "ageRating": "7+",
+  "credits": [
+    {
+      "name": "Çağan Turgut (CaYaDev)",
+      "role": {
+        "tr": "Yapım",
+        "en": "Made by"
+      },
+      "url": "https://cayadev.com"
+    },
+    {
+      "name": "Geist font (Vercel, SIL OFL 1.1)",
+      "role": {
+        "tr": "Yazı tipi",
+        "en": "Typeface"
+      },
+      "url": "https://vercel.com/font"
+    }
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/CaYatur/CaYaGame-TankArenasi",
+  "releaseNotes": {
+    "tr": "İlk sürüm: 4 tank sınıfı, 7 güçlendirici, 4 harita, herkes-tek, takım, bölge ve dalga kipleri, botlar, çevrimiçi odalar.",
+    "en": "First release: 4 tank classes, 7 power-ups, 4 maps, free-for-all, team, zone and wave modes, bots and online rooms."
+  }
+}

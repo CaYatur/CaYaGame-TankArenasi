@@ -1,0 +1,12 @@
+{
+  "name": "cayagame-tank-arenasi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tank Arenası / Tank Arena: game.cayadev.com için çok oyunculu tank oyunu",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "art": "node tools/export-map.js foundry > tools/foundry.json && python3 tools/make-art.py tools/foundry.json assets/img"
+  }
+}
