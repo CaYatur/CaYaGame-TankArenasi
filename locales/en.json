@@ -36,7 +36,11 @@
     "class": "Tank class",
     "start": "Start"
   },
-  "diff": { "easy": "Easy", "normal": "Normal", "hard": "Hard" },
+  "diff": {
+    "easy": "Easy",
+    "normal": "Normal",
+    "hard": "Hard"
+  },
   "mode": {
     "ffa": "Free for all",
     "team": "Team battle",
@@ -53,12 +57,29 @@
     "zone": "{n} zone points",
     "none": "No limit"
   },
-  "maps": { "foundry": "Foundry", "canyon": "Red Canyon", "harbor": "Harbor", "mirror": "Mirror Hall" },
+  "maps": {
+    "foundry": "Foundry",
+    "canyon": "Red Canyon",
+    "harbor": "Harbor",
+    "mirror": "Mirror Hall"
+  },
   "cls": {
-    "scout": { "name": "Scout", "desc": "The fastest tank. Light armor, rapid small shells." },
-    "striker": { "name": "Striker", "desc": "Balanced armor, speed and firepower." },
-    "bastion": { "name": "Bastion", "desc": "Heavy armor, slow. Big shells deal splash damage and break walls fast." },
-    "ricochet": { "name": "Ricochet", "desc": "Shells bounce three times and hit harder after every bounce. Shoot around corners." }
+    "scout": {
+      "name": "Scout",
+      "desc": "The fastest tank. Light armor, rapid small shells."
+    },
+    "striker": {
+      "name": "Striker",
+      "desc": "Balanced armor, speed and firepower."
+    },
+    "bastion": {
+      "name": "Bastion",
+      "desc": "Heavy armor, slow. Big shells deal splash damage and break walls fast."
+    },
+    "ricochet": {
+      "name": "Ricochet",
+      "desc": "Shells bounce three times and hit harder after every bounce. Shoot around corners."
+    }
   },
   "ab": {
     "dash": "Ability: Dash, a short burst of speed.",
@@ -66,8 +87,18 @@
     "shield": "Ability: Shield, no damage for 2.6 seconds.",
     "mine": "Ability: Mine, dropped behind you (up to 3)."
   },
-  "abShort": { "dash": "DASH", "salvo": "SALVO", "shield": "SHLD", "mine": "MINE" },
-  "stat": { "armor": "Armor", "speed": "Speed", "power": "Firepower", "bounce": "Bounce" },
+  "abShort": {
+    "dash": "DASH",
+    "salvo": "SALVO",
+    "shield": "SHLD",
+    "mine": "MINE"
+  },
+  "stat": {
+    "armor": "Armor",
+    "speed": "Speed",
+    "power": "Firepower",
+    "bounce": "Bounce"
+  },
   "pu": {
     "repair": "Repair",
     "speed": "Speed",
@@ -84,7 +115,11 @@
     "shieldDesc": "No damage for 4 seconds.",
     "heavyDesc": "Stronger shells for 8 seconds; walls break faster."
   },
-  "team": { "red": "Red", "blue": "Blue", "auto": "Any" },
+  "team": {
+    "red": "Red",
+    "blue": "Blue",
+    "auto": "Any"
+  },
   "room": {
     "title": "Room",
     "invite": "Invite link",
@@ -104,7 +139,10 @@
     "startAnyway": "Start anyway",
     "hostHint": "You pick the mode, map and bots. Start when everyone is ready.",
     "guestHint": "The host picks the settings. Choose your class and team, then press Ready.",
-    "inProgress": "A match is running; you will join in a moment."
+    "inProgress": "A match is running; you will join in a moment.",
+    "report": "Report",
+    "reportPlayer": "Report {name}",
+    "disconnected": "Disconnected"
   },
   "hud": {
     "ability": "Ability",
@@ -130,7 +168,13 @@
     "zoneTaken": "took the zone",
     "left": "{name} left"
   },
-  "board": { "player": "Player", "kills": "Kills", "deaths": "Deaths", "score": "Score", "damage": "Damage" },
+  "board": {
+    "player": "Player",
+    "kills": "Kills",
+    "deaths": "Deaths",
+    "score": "Score",
+    "damage": "Damage"
+  },
   "pause": {
     "title": "Paused",
     "resume": "Resume",
@@ -186,7 +230,11 @@
     "tip3": "The aim line shows the first bounce; use it to reach enemies around corners.",
     "tip4": "Mines also go off when shot. Enemy mines show up as you get close."
   },
-  "lb": { "kills": "Total kills", "wins": "Wins", "waves": "Longest wave" },
+  "lb": {
+    "kills": "Total kills",
+    "wins": "Wins",
+    "waves": "Longest wave"
+  },
   "progress": {
     "badges": "Badges",
     "loading": "Loading…",
@@ -194,18 +242,54 @@
     "localOnly": "Sign in to put your scores on the board. Yours: {n}"
   },
   "ach": {
-    "first-blood": { "name": "First blood", "desc": "Destroy a tank." },
-    "first-win": { "name": "First victory", "desc": "Win a match." },
-    "ricochet-kill": { "name": "Trick shot", "desc": "Destroy a tank with a bounced shell." },
-    "wall-breaker": { "name": "Demolition crew", "desc": "Break 50 walls or crates in total." },
-    "triple": { "name": "Triple kill", "desc": "Destroy three tanks within a few seconds." },
-    "untouchable": { "name": "Untouchable", "desc": "Win a match without dying." },
-    "wave-5": { "name": "Dug in", "desc": "Reach wave 5 in Waves." },
-    "wave-10": { "name": "Fortress", "desc": "Reach wave 10 in Waves." },
-    "all-classes": { "name": "Master of tanks", "desc": "Win at least one match with each of the four classes." },
-    "online-win": { "name": "Arena star", "desc": "Win an online match." },
-    "zone-hold": { "name": "Flag pole", "desc": "Stay in the zone for 30 seconds in one match." },
-    "collector": { "name": "Collector", "desc": "Pick up all seven power-ups." }
+    "first-blood": {
+      "name": "First blood",
+      "desc": "Destroy a tank."
+    },
+    "first-win": {
+      "name": "First victory",
+      "desc": "Win a match."
+    },
+    "ricochet-kill": {
+      "name": "Trick shot",
+      "desc": "Destroy a tank with a bounced shell."
+    },
+    "wall-breaker": {
+      "name": "Demolition crew",
+      "desc": "Break 50 walls or crates in total."
+    },
+    "triple": {
+      "name": "Triple kill",
+      "desc": "Destroy three tanks within a few seconds."
+    },
+    "untouchable": {
+      "name": "Untouchable",
+      "desc": "Win a match without dying."
+    },
+    "wave-5": {
+      "name": "Dug in",
+      "desc": "Reach wave 5 in Waves."
+    },
+    "wave-10": {
+      "name": "Fortress",
+      "desc": "Reach wave 10 in Waves."
+    },
+    "all-classes": {
+      "name": "Master of tanks",
+      "desc": "Win at least one match with each of the four classes."
+    },
+    "online-win": {
+      "name": "Arena star",
+      "desc": "Win an online match."
+    },
+    "zone-hold": {
+      "name": "Flag pole",
+      "desc": "Stay in the zone for 30 seconds in one match."
+    },
+    "collector": {
+      "name": "Collector",
+      "desc": "Pick up all seven power-ups."
+    }
   },
   "toast": {
     "pad": "Gamepad connected",
@@ -218,6 +302,9 @@
     "kicked": "You were removed from the room",
     "nowHost": "You are now the host",
     "joining": "A match is running, joining…",
-    "copied": "Invite link copied"
+    "copied": "Invite link copied",
+    "reportFail": "Couldn't send report",
+    "disconnected": "{name} disconnected",
+    "reconnected": "{name} reconnected"
   }
 }

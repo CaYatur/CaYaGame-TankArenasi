@@ -34,6 +34,7 @@
     this.interp = {}; this.shadow = null; this.hist = []; this.clock = 0; this.lastSnapAt = 0;
     this.myTankId = 0; this.predictedShotT = 0;
     this.botSeq = 0;
+    this.disconnected = {};
     this.offs = [];
     var self = this;
     var on = function (ev, fn) { self.offs.push(G.on(ev, fn)); };
@@ -41,7 +42,15 @@
     on('state', function (s) { self.onState(s.key, s.value); });
     on('host', function () { self.onHostChange(); });
     on('player-join', function (p) { self.onJoin(p); });
+    on('player-update', function (p) { self.onPlayerConn(p, p && p.connected === false); });
+    on('player-disconnect', function (p) { self.onPlayerConn(p, true); });
+    on('player-reconnect', function (p) { self.onPlayerConn(p, false); });
     on('player-leave', function (p) { self.onLeave(p); });
+    on('start', function () { if (self.isHost && self.phase === 'lobby') self.emit('start'); });
+    on('room-sync', function () { self.resync(); });
+    on('resume', function () { self.resync(); });
+    on('visibility', function (d) { if (d && !d.hidden) self.resync(); });
+    on('net', function (d) { if (!d || d.online !== false || d.rejoined) self.resync(); });
   }
 
   var P = Net.prototype;
@@ -156,11 +165,53 @@
 
   // ------------------------------------------------------------------ katılma / ayrılma / host devri
   P.onJoin = function (p) {
-    if (this.isHost && this.world && this.phase === 'playing') { this.addHuman(p); this.fillBots(); }
+    var wasOff = p && p.id && this.disconnected[p.id];
+    if (p && p.id) delete this.disconnected[p.id];
+    if (this.isHost && this.world && this.phase === 'playing') {
+      if (!this.world.tankByPid(p.id)) { this.addHuman(p); this.fillBots(); }
+      this.broadcastSnapshot();
+    }
+    if (wasOff) this.emit('disconnect', { player: p, off: false });
+    this.emit('lobby');
+  };
+  P.onPlayerConn = function (p, isOff) {
+    if (!p || !p.id) return;
+    if (isOff) {
+      if (!this.disconnected[p.id]) {
+        this.disconnected[p.id] = true;
+        if (this.isHost && this.world) this.world.setInput(p.id, { mx: 0, my: 0, aim: null, fire: false, ab: false, seq: 0 });
+        this.emit('disconnect', { player: p, off: true });
+      }
+    } else if (this.disconnected[p.id]) {
+      delete this.disconnected[p.id];
+      if (this.isHost && this.world && this.phase === 'playing') {
+        if (!this.world.tankByPid(p.id)) this.addHuman(p);
+        this.broadcastSnapshot();
+      }
+      this.emit('disconnect', { player: p, off: false });
+    }
     this.emit('lobby');
   };
   P.onLeave = function (p) {
+    if (p && p.id) delete this.disconnected[p.id];
     if (this.isHost && this.world) { this.world.removePlayer(p.id); this.fillBots(); }
+    this.emit('lobby');
+  };
+  P.resync = function () {
+    if (!this.R.inRoom) return;
+    this.isHost = this.R.isHost;
+    if (this.isHost) {
+      this.acc = 0;
+      if (this.world && this.phase === 'playing') {
+        var self = this;
+        this.R.players.forEach(function (p) { if (!self.world.tankByPid(p.id)) self.addHuman(p); });
+        this.broadcastSnapshot();
+      }
+    } else {
+      this.shadow = null; this.hist = []; this.interp = {};
+      this.lastSent = null; this.fireLatch = false; this.abLatch = false;
+      this.R.send({ k: 'sync' }, { to: 'host' }).catch(function () {});
+    }
     this.emit('lobby');
   };
 
@@ -201,6 +252,12 @@
     } else if (d.k === 'cls' && this.isHost && this.world) {
       var tk = this.world.tankByPid(from);
       if (tk && D.CLASSES[d.c]) tk.nextCls = d.c;
+    } else if (d.k === 'sync' && this.isHost) {
+      if (this.world && this.phase === 'playing') {
+        var p = this.R.players.filter(function (x) { return x.id === from; })[0];
+        if (p && !this.world.tankByPid(from)) this.addHuman(p);
+        this.broadcastSnapshot();
+      }
     } else if (d.k === 's' && !this.isHost) {
       this.receiveSnapshot(d);
     }

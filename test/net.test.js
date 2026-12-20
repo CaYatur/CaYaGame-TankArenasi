@@ -102,3 +102,50 @@ test('maç bitince host sonucu yazar, lobiye dönüş herkesi lobiye alır', () 
   A.endToLobby(); hub.deliver();
   assert.equal(B.phase, 'lobby'); assert.equal(B.world, null);
 });
+
+test('sekme dönüşünde istemci resync ister, kopan oyuncunun girişi sıfırlanır', () => {
+  const hub = makeHub();
+  const gA = hub.join('p1', 'Ayşe');
+  const gB = hub.join('p2', 'Mehmet');
+  const na = new TA.Net(gA); const nb = new TA.Net(gB);
+  na.enter(); nb.enter(); hub.deliver();
+  na.setCfg({ mode: 'ffa', map: 'foundry', bots: 0 }); hub.deliver();
+  na.startMatch(7); tick([na, nb], [], 10, hub);
+  assert.ok(nb.world, 'istemci dünyayı aldı');
+
+  // İstemci hareket girişi yollar
+  nb.update(0.06, { mx: 1, my: 0, aim: 0, fire: true, ab: false });
+  hub.deliver();
+  assert.equal(na.world.inputs.p2.mx, 1);
+
+  // Oyuncu kopar -> host girişini sıfırlar
+  na.onPlayerConn({ id: 'p2', name: 'Mehmet', connected: false }, true);
+  assert.equal(na.world.inputs.p2.mx, 0);
+  assert.equal(na.world.inputs.p2.fire, false);
+
+  // Oyuncu geri döner ve sekme dönüşü resync tetikler -> yeni görüntü alır ve kontrol eder
+  nb.resync();
+  hub.deliver();
+  assert.ok(nb.world.tankByPid('p2'), 'istemci kendi tankını korur');
+  nb.update(0.06, { mx: 0, my: 1, aim: 0.5, fire: false, ab: false });
+  hub.deliver();
+  assert.equal(na.world.inputs.p2.my, 1);
+  na.dispose(); nb.dispose();
+});
+
+test('SDK 1.0.3 kopyası güncel ve rooms.report destekliyor', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const vm = require('node:vm');
+  const code = fs.readFileSync(path.join(__dirname, '..', 'vendor', 'cayagame.js'), 'utf8');
+  const sandbox = {
+    module: { exports: {} }, console, setTimeout, clearTimeout, setInterval, clearInterval, Promise, Intl, URLSearchParams,
+    BroadcastChannel, fetch: async () => ({ ok: false }), navigator: { languages: ['tr'], language: 'tr' }, Date, Math, JSON, Object, Array, String, Number, Error,
+  };
+  vm.runInNewContext(code, sandbox, { filename: 'cayagame.js' });
+  const sdk = sandbox.module.exports;
+  assert.equal(sdk.version, '1.0.3');
+  await sdk.init({ languages: { default: 'tr', supported: ['tr'] }, manifest: false });
+  const res = await sdk.rooms.report('p2');
+  assert.equal(res.ok, true);
+});

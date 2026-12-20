@@ -224,3 +224,7 @@ html.touch .hp { width: 160px; }
   .feed { max-width: 70vw; }
 }
 @media (prefers-reduced-motion: reduce) { .banner.pop { animation: none; } }
+
+.pill.off { color: #fca5a5; border-color: rgba(248, 113, 113, .4); }
+.btn-report { border: 1px solid rgba(248, 113, 113, .35); padding: 3px 9px; border-radius: 999px; background: rgba(248, 113, 113, .14); color: #fca5a5; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn-report:hover { background: rgba(248, 113, 113, .26); }

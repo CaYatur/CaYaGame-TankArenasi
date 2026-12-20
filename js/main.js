@@ -315,6 +315,15 @@
     endSession(true);
   });
   G.on('pause', function () { if (session && session.kind === 'local' && !paused) togglePause(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { input.reset(); }
+    else if (net) { input.reset(); net.resync(); }
+  });
+  window.addEventListener('blur', function () { input.reset(); });
+  function reportPlayer(pid) {
+    if (!pid || pid === G.rooms.me || !G.rooms.report) return;
+    G.rooms.report(pid).catch(function (err) { if (err && err.code !== 'CANCELLED') toast(t('toast.reportFail')); });
+  }
 
   // ------------------------------------------------------------------ çevrimiçi
   var net = null;
@@ -345,6 +354,8 @@
       world: function (w) { if (session && session.kind === 'net') renderer.setWorld(w); },
       events: function (evs) { pendingNetEvents.push.apply(pendingNetEvents, evs); },
       host: function (me) { if (me) toast(t('toast.nowHost')); renderRoom(); },
+      disconnect: function (d) { if (d && d.player && d.player.id !== G.rooms.me) toast(t(d.off ? 'toast.disconnected' : 'toast.reconnected', { name: d.player.name || t('guest') })); },
+      start: function () { if (net && net.isHost && !session) $('room-start').click(); },
       result: function () {},
     });
     net.enter();
@@ -402,7 +413,9 @@
         el('span', { class: 'nm', text: (p.name || t('guest')) + (p.id === me ? ' (' + t('you') + ')' : '') }),
         el('small', { text: t('cls.' + (ps.cls || 'striker') + '.name') + (teamLbl ? ' · ' + teamLbl : '') }),
         p.id === host ? el('span', { class: 'pill', text: t('room.host') }) : null,
+        p.connected === false ? el('span', { class: 'pill off', text: t('room.disconnected') }) : null,
         el('span', { class: 'pill ' + (ps.ready ? 'ok' : ''), text: ps.ready ? t('room.isReady') : t('room.notReady') }),
+        p.id !== me && G.rooms.report ? el('button', { class: 'btn-report', type: 'button', 'data-report': p.id, 'aria-label': t('room.reportPlayer', { name: p.name || t('guest') }), text: t('room.report'), on: { click: function () { reportPlayer(p.id); } } }) : null,
       ]));
     });
     var myState = net.playerState(me);
@@ -582,6 +595,9 @@
         el('td', {}, [el('i', { class: 'dot', style: { background: renderer.tankColor(tk) } })]),
         el('td', { text: nameOf(tk) + (tk.bot ? ' · ' + t('hud.bot') : '') + ' · ' + t('cls.' + tk.cls + '.name') }),
         el('td', { text: String(tk.kills) }), el('td', { text: String(tk.deaths) }), el('td', { text: String(tk.score) }),
+        matchInfo && matchInfo.online && !tk.bot && tk.pid !== G.rooms.me && G.rooms.report
+          ? el('td', {}, [el('button', { class: 'btn-report', type: 'button', 'data-report': tk.pid, 'aria-label': t('room.reportPlayer', { name: nameOf(tk) }), text: t('room.report'), on: { click: function () { reportPlayer(tk.pid); } } })])
+          : (matchInfo && matchInfo.online ? el('td', {}) : null),
       ]));
     });
   }

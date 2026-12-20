@@ -36,7 +36,11 @@
     "class": "Tank sınıfı",
     "start": "Başla"
   },
-  "diff": { "easy": "Kolay", "normal": "Orta", "hard": "Zor" },
+  "diff": {
+    "easy": "Kolay",
+    "normal": "Orta",
+    "hard": "Zor"
+  },
   "mode": {
     "ffa": "Herkes tek",
     "team": "Takım savaşı",
@@ -53,12 +57,29 @@
     "zone": "{n} bölge puanı",
     "none": "Sınırsız"
   },
-  "maps": { "foundry": "Döküm Fabrikası", "canyon": "Kızıl Kanyon", "harbor": "Liman", "mirror": "Yansıma Salonu" },
+  "maps": {
+    "foundry": "Döküm Fabrikası",
+    "canyon": "Kızıl Kanyon",
+    "harbor": "Liman",
+    "mirror": "Yansıma Salonu"
+  },
   "cls": {
-    "scout": { "name": "Çevik", "desc": "En hızlı tank. Hafif zırh, seri ve küçük mermiler." },
-    "striker": { "name": "Savaşçı", "desc": "Dengeli zırh, hız ve vuruş gücü." },
-    "bastion": { "name": "Kale", "desc": "Ağır zırh, yavaş. Büyük mermisi alan hasarı verir ve duvarları hızlı kırar." },
-    "ricochet": { "name": "Sekmeci", "desc": "Mermisi üç kez seker ve her sekmede güçlenir. Köşe arkasından vur." }
+    "scout": {
+      "name": "Çevik",
+      "desc": "En hızlı tank. Hafif zırh, seri ve küçük mermiler."
+    },
+    "striker": {
+      "name": "Savaşçı",
+      "desc": "Dengeli zırh, hız ve vuruş gücü."
+    },
+    "bastion": {
+      "name": "Kale",
+      "desc": "Ağır zırh, yavaş. Büyük mermisi alan hasarı verir ve duvarları hızlı kırar."
+    },
+    "ricochet": {
+      "name": "Sekmeci",
+      "desc": "Mermisi üç kez seker ve her sekmede güçlenir. Köşe arkasından vur."
+    }
   },
   "ab": {
     "dash": "Yetenek: Hız patlaması, kısa süre çok hızlı.",
@@ -66,8 +87,18 @@
     "shield": "Yetenek: Kalkan, 2,6 saniye hasar almaz.",
     "mine": "Yetenek: Mayın, arkana bırakır (en çok 3)."
   },
-  "abShort": { "dash": "HIZ", "salvo": "YAY", "shield": "KAL", "mine": "MAY" },
-  "stat": { "armor": "Zırh", "speed": "Hız", "power": "Ateş gücü", "bounce": "Sekme" },
+  "abShort": {
+    "dash": "HIZ",
+    "salvo": "YAY",
+    "shield": "KAL",
+    "mine": "MAY"
+  },
+  "stat": {
+    "armor": "Zırh",
+    "speed": "Hız",
+    "power": "Ateş gücü",
+    "bounce": "Sekme"
+  },
   "pu": {
     "repair": "Onarım",
     "speed": "Hız",
@@ -84,7 +115,11 @@
     "shieldDesc": "4 saniye hasar almazsın.",
     "heavyDesc": "8 saniye daha güçlü mermi, duvarları hızlı kırar."
   },
-  "team": { "red": "Kırmızı", "blue": "Mavi", "auto": "Fark etmez" },
+  "team": {
+    "red": "Kırmızı",
+    "blue": "Mavi",
+    "auto": "Fark etmez"
+  },
   "room": {
     "title": "Oda",
     "invite": "Davet bağlantısı",
@@ -104,7 +139,10 @@
     "startAnyway": "Yine de başlat",
     "hostHint": "Kipi, haritayı ve botları sen seçersin. Herkes hazır olunca başlat.",
     "guestHint": "Ayarları oda sahibi seçer. Sınıfını ve takımını seç, sonra Hazırım de.",
-    "inProgress": "Maç sürüyor, birazdan katılacaksın."
+    "inProgress": "Maç sürüyor, birazdan katılacaksın.",
+    "report": "Bildir",
+    "reportPlayer": "{name} oyuncusunu bildir",
+    "disconnected": "Bağlantı koptu"
   },
   "hud": {
     "ability": "Yetenek",
@@ -130,7 +168,13 @@
     "zoneTaken": "bölgeyi aldı",
     "left": "{name} ayrıldı"
   },
-  "board": { "player": "Oyuncu", "kills": "Vuruş", "deaths": "Ölüm", "score": "Skor", "damage": "Hasar" },
+  "board": {
+    "player": "Oyuncu",
+    "kills": "Vuruş",
+    "deaths": "Ölüm",
+    "score": "Skor",
+    "damage": "Hasar"
+  },
   "pause": {
     "title": "Duraklatıldı",
     "resume": "Devam et",
@@ -186,7 +230,11 @@
     "tip3": "Nişan çizgisi ilk sekmeyi gösterir; köşe arkasındaki rakibi böyle bul.",
     "tip4": "Mayın mermiyle de patlar. Düşman mayınları yaklaştıkça belirir."
   },
-  "lb": { "kills": "Toplam vuruş", "wins": "Galibiyet", "waves": "En uzun dalga" },
+  "lb": {
+    "kills": "Toplam vuruş",
+    "wins": "Galibiyet",
+    "waves": "En uzun dalga"
+  },
   "progress": {
     "badges": "Rozetler",
     "loading": "Yükleniyor…",
@@ -194,18 +242,54 @@
     "localOnly": "Giriş yapınca skorların tabloya yazılır. Senin: {n}"
   },
   "ach": {
-    "first-blood": { "name": "İlk kan", "desc": "Bir tankı vur." },
-    "first-win": { "name": "İlk zafer", "desc": "Bir maç kazan." },
-    "ricochet-kill": { "name": "Bilardo ustası", "desc": "Seken bir mermiyle vur." },
-    "wall-breaker": { "name": "Yıkım ekibi", "desc": "Toplam 50 duvar ya da sandık kır." },
-    "triple": { "name": "Üçlü vuruş", "desc": "Birkaç saniye içinde üç tank vur." },
-    "untouchable": { "name": "Dokunulmaz", "desc": "Hiç ölmeden bir maç kazan." },
-    "wave-5": { "name": "Siper", "desc": "Dalga kipinde 5. dalgaya ulaş." },
-    "wave-10": { "name": "Kale gibi", "desc": "Dalga kipinde 10. dalgaya ulaş." },
-    "all-classes": { "name": "Her tankın ustası", "desc": "Dört sınıfın her biriyle en az bir maç kazan." },
-    "online-win": { "name": "Arenanın yıldızı", "desc": "Çevrimiçi bir maç kazan." },
-    "zone-hold": { "name": "Bayrak direği", "desc": "Tek maçta 30 saniye bölgede kal." },
-    "collector": { "name": "Koleksiyoncu", "desc": "Yedi güçlendiricinin hepsini topla." }
+    "first-blood": {
+      "name": "İlk kan",
+      "desc": "Bir tankı vur."
+    },
+    "first-win": {
+      "name": "İlk zafer",
+      "desc": "Bir maç kazan."
+    },
+    "ricochet-kill": {
+      "name": "Bilardo ustası",
+      "desc": "Seken bir mermiyle vur."
+    },
+    "wall-breaker": {
+      "name": "Yıkım ekibi",
+      "desc": "Toplam 50 duvar ya da sandık kır."
+    },
+    "triple": {
+      "name": "Üçlü vuruş",
+      "desc": "Birkaç saniye içinde üç tank vur."
+    },
+    "untouchable": {
+      "name": "Dokunulmaz",
+      "desc": "Hiç ölmeden bir maç kazan."
+    },
+    "wave-5": {
+      "name": "Siper",
+      "desc": "Dalga kipinde 5. dalgaya ulaş."
+    },
+    "wave-10": {
+      "name": "Kale gibi",
+      "desc": "Dalga kipinde 10. dalgaya ulaş."
+    },
+    "all-classes": {
+      "name": "Her tankın ustası",
+      "desc": "Dört sınıfın her biriyle en az bir maç kazan."
+    },
+    "online-win": {
+      "name": "Arenanın yıldızı",
+      "desc": "Çevrimiçi bir maç kazan."
+    },
+    "zone-hold": {
+      "name": "Bayrak direği",
+      "desc": "Tek maçta 30 saniye bölgede kal."
+    },
+    "collector": {
+      "name": "Koleksiyoncu",
+      "desc": "Yedi güçlendiricinin hepsini topla."
+    }
   },
   "toast": {
     "pad": "Oyun kolu bağlandı",
@@ -218,6 +302,9 @@
     "kicked": "Odadan çıkarıldın",
     "nowHost": "Artık oda sahibi sensin",
     "joining": "Maç sürüyor, katılıyorsun…",
-    "copied": "Davet bağlantısı kopyalandı"
+    "copied": "Davet bağlantısı kopyalandı",
+    "reportFail": "Bildirim gönderilemedi",
+    "disconnected": "{name} bağlantısı koptu",
+    "reconnected": "{name} yeniden bağlandı"
   }
 }

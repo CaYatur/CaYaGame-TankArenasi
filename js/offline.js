@@ -68,6 +68,7 @@
       openLobby: function () { return Promise.reject(Object.assign(new Error('OFFLINE'), { code: 'OFFLINE' })); },
       quickJoin: function () { return Promise.reject(Object.assign(new Error('OFFLINE'), { code: 'OFFLINE' })); },
       leave: function () { return Promise.resolve(true); },
+      report: function () { return Promise.reject(Object.assign(new Error('OFFLINE'), { code: 'OFFLINE' })); },
     },
   };
   root.CaYaGame = api;

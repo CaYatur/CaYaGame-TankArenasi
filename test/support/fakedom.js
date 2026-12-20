@@ -225,6 +225,7 @@ function loadGame(rootDir, opts = {}) {
   const scripts = [];
   document.documentElement.querySelectorAll('script').forEach((s) => scripts.push(s.getAttribute('src')));
   for (const src of scripts) {
+    if (!src) continue;
     let file;
     if (src === '/sdk/v1/cayagame.js') { if (!opts.sdk) continue; file = opts.sdk; }
     else file = path.join(rootDir, src);
