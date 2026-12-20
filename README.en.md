@@ -1,3 +1,5 @@
+Player guide: [ABOUT.en.md](ABOUT.en.md) · [ABOUT.tr.md](ABOUT.tr.md)
+
 # Tank Arena
 
 Fast top-down tank battles. Shells bounce off steel walls, bricks and crates break, bushes hide you. Play alone against bots, team up with friends, or join online rooms for up to 8 players.
