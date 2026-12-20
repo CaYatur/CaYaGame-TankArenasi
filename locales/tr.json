@@ -136,6 +136,7 @@
     "notReady": "Bekliyor",
     "host": "Oda sahibi",
     "start": "Maçı başlat",
+    "allReady": "Başlamak için tüm oyuncuların hazır olması gerekiyor.",
     "startAnyway": "Yine de başlat",
     "hostHint": "Kipi, haritayı ve botları sen seçersin. Herkes hazır olunca başlat.",
     "guestHint": "Ayarları oda sahibi seçer. Sınıfını ve takımını seç, sonra Hazırım de.",

@@ -105,8 +105,11 @@
   I.down = function (name) { var ks = KEYMAP[name]; for (var i = 0; i < ks.length; i++) if (this.keys[ks[i]]) return true; return false; };
 
   I.readPad = function () {
-    if (typeof navigator === 'undefined' || !navigator.getGamepads) return null;
-    var pads = navigator.getGamepads(); var p = this.pad.index >= 0 ? pads[this.pad.index] : null;
+    if (this.padBlocked || typeof navigator === 'undefined' || !navigator.getGamepads) return null;
+    var pads;
+    // İzin politikası oyun kolunu engelliyorsa (SecurityError) bu oturumda bir daha yoklanmaz
+    try { pads = navigator.getGamepads() || []; } catch (e) { this.padBlocked = true; return null; }
+    var p = this.pad.index >= 0 ? pads[this.pad.index] : null;
     if (!p) { for (var i = 0; i < pads.length; i++) if (pads[i]) { p = pads[i]; this.pad.index = i; break; } }
     return p;
   };

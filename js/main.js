@@ -435,16 +435,27 @@
     $('room-limit').disabled = !isHost; $('room-limit').closest('.field').hidden = cfg.mode === 'waves';
     $('room-ready').textContent = myState.ready ? t('room.unready') : t('room.ready');
     $('room-start').hidden = !isHost;
-    var allReady = players.every(function (p) { return p.id === host || net.playerState(p.id).ready; });
-    $('room-start').textContent = allReady ? t('room.start') : t('room.startAnyway');
+    var allReady = net.allReady();
+    $('room-start').textContent = t('room.start');
+    $('room-start').disabled = !allReady;
+    if (isHost && !allReady) $('room-host-hint').textContent = t('room.allReady');
     if (net.phase === 'playing' && !isHost) $('room-host-hint').textContent = t('room.inProgress');
   }
   $('room-bots').addEventListener('change', function () { if (net) net.setCfg({ bots: +$('room-bots').value }); });
   $('room-diff').addEventListener('change', function () { if (net) net.setCfg({ diff: $('room-diff').value }); });
   $('room-limit').addEventListener('change', function () { if (net) net.setCfg({ limit: +$('room-limit').value }); });
-  $('room-ready').addEventListener('click', function () { if (!net) return; sound.play('click'); var r = !net.playerState(G.rooms.me).ready; net.setMy('ready', r); });
+  $('room-ready').addEventListener('click', function () { if (!net) return; sound.play('click'); var r = !net.playerState(G.rooms.me).ready; net.setMy('ready', r); syncSiteReady(r); });
+  // Hazır durumu sitenin sosyal menüsü / sunucu ile de eşitlensin
+  function syncSiteReady(v) {
+    var R = G.rooms; if (!R) return;
+    try {
+      var pr = typeof R.setReady === 'function' ? R.setReady(!!v) : typeof R.ready === 'function' ? R.ready(!!v) : null;
+      if (pr && pr.catch) pr.catch(function () {});
+    } catch (e) { /* */ }
+  }
   $('room-start').addEventListener('click', function () {
     if (!net || !net.isHost) return;
+    if (!net.allReady()) { renderRoom(); return; }
     sound.unlock(); sound.play('click');
     net.startMatch();
     session = new NetSession(net);

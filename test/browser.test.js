@@ -94,7 +94,12 @@ test('gerçek SDK ile iki sekme: oda, maç, host devri', { skip: !hasSdk && 'sdk
     assert.equal(A.$('room-players').children.length, 2);
     assert.equal(A.$('room-start').hidden, false);
     assert.equal(B.$('room-start').hidden, true);
-    B.click('room-ready'); await sleep(50);
+    // Misafir hazır olmadan oda sahibi başlatamaz
+    assert.equal(A.$('room-start').disabled, true, 'misafir hazır değilken Başlat kapalı olmalı');
+    A.click('room-start'); await sleep(50); A.frame(2); B.frame(2);
+    assert.equal(A.$('hud').hidden, true, 'hazır olmayan misafir varken maç başlamamalı');
+    B.click('room-ready'); await sleep(50); A.frame(2);
+    assert.equal(A.$('room-start').disabled, false);
     A.click('room-start');
     for (let i = 0; i < 30; i++) { A.frame(2); B.frame(2); await sleep(15); }
     assert.equal(B.$('hud').hidden, false, 'B maça girmeli');

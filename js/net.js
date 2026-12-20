@@ -110,8 +110,18 @@
   };
 
   // ------------------------------------------------------------------ maç başlatma (host)
+  /** Oda sahibi dışındaki bağlı oyuncuların hepsi hazır mı? Kimse yoksa (tek başına / botlarla) true. */
+  P.allReady = function () {
+    var host = this.R.hostId; var self = this;
+    return (this.R.players || []).filter(function (p) {
+      return !p.spectator && p.id !== host && p.connected !== false;
+    }).every(function (p) { return !!self.playerState(p.id).ready; });
+  };
+
+  /** Maç başlatır; oda sahibi dışındaki bağlı oyunculardan biri hazır değilse başlatmaz. */
   P.startMatch = function (seed) {
-    if (!this.isHost) return;
+    if (!this.isHost) return false;
+    if (!this.allReady()) return false;
     var c = this.cfg; var self = this;
     var M = D.MODES[c.mode] || D.MODES.team;
     var w = new TA.World({ map: c.map, mode: c.mode, limit: c.limit != null ? c.limit : M.defLimit, diff: c.diff, seed: seed || (Date.now() & 0x7fffffff) });
@@ -125,6 +135,7 @@
     this.phase = 'playing';
     this.emit('phase', 'playing');
     this.broadcastSnapshot();
+    return true;
   };
 
   P.addHuman = function (p) {

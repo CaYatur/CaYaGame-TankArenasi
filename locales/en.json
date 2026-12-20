@@ -136,6 +136,7 @@
     "notReady": "Waiting",
     "host": "Host",
     "start": "Start match",
+    "allReady": "All players must be ready to start.",
     "startAnyway": "Start anyway",
     "hostHint": "You pick the mode, map and bots. Start when everyone is ready.",
     "guestHint": "The host picks the settings. Choose your class and team, then press Ready.",

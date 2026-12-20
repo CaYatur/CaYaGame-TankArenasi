@@ -11,6 +11,11 @@ const TA = loadTA();
 
 const { makeHub, tick } = require('./support/fakehub');
 
+/** Oda sahibi dışındakiler hazır olmadan maç başlamaz: misafirleri hazır yapar. */
+function readyGuests(hub) {
+  hub.players.forEach((p) => { if (p.id !== hub.hostId) hub.state['players.' + p.id + '.ready'] = true; });
+}
+
 test('host maçı başlatır; istemci anlık görüntüleri alır, girişleri host’ta tankını sürer', async () => {
   const hub = makeHub();
   const GA = hub.join('A', 'Ayşe'); const GB = hub.join('B', 'Bora');
@@ -19,7 +24,7 @@ test('host maçı başlatır; istemci anlık görüntüleri alır, girişleri ho
   await B.setMy('cls', 'scout'); await B.setMy('team', 1); hub.deliver();
   await A.setCfg({ mode: 'team', map: 'harbor', bots: 4 }); hub.deliver();
   assert.equal(B.cfg.map, 'harbor');
-  A.startMatch(11); hub.deliver();
+  readyGuests(hub);  A.startMatch(11); hub.deliver();
   assert.equal(A.world.tanks.length, 4, '2 insan + 2 bot');
   tick([A, B], [], 30, hub);
   assert.ok(B.world, 'istemcinin dünyası olmalı');
@@ -45,7 +50,7 @@ test('istemci ateş eder; mermi host’ta doğar ve istemcide görünür', () =>
   const A = new TA.Net(hub.join('A', 'A')); const B = new TA.Net(hub.join('B', 'B'));
   A.enter(); B.enter(); hub.deliver();
   A.setCfg({ mode: 'ffa', bots: 0 }); hub.deliver();
-  A.startMatch(3); tick([A, B], [], 220, hub);
+  readyGuests(hub);  A.startMatch(3); tick([A, B], [], 220, hub);
   let sawShot = false;
   B.hooks.events = (ev) => { if (ev.some((e) => e.e === 'shot')) sawShot = true; };
   tick([A, B], [null, { mx: 0, my: 0, aim: 0, fire: true, ab: false }], 6, hub);
@@ -58,7 +63,7 @@ test('host ayrılınca sıradaki oyuncu host olur ve maç kaldığı yerden sür
   const A = new TA.Net(hub.join('A', 'A')); const B = new TA.Net(hub.join('B', 'B')); const C = new TA.Net(hub.join('C', 'C'));
   [A, B, C].forEach((n) => n.enter()); hub.deliver();
   A.setCfg({ mode: 'team', bots: 6, map: 'mirror' }); hub.deliver();
-  A.startMatch(5);
+  readyGuests(hub);  A.startMatch(5);
   tick([A, B, C], [], 60 * 8, hub);
   const tBefore = B.world.t; const scoreBefore = B.world.teamScore.slice();
   const tanksBefore = B.world.tanks.length;
@@ -80,7 +85,7 @@ test('maç sürerken katılan oyuncu bir sonraki anlık görüntüde oyuna girer
   const A = new TA.Net(hub.join('A', 'A'));
   A.enter(); hub.deliver();
   A.setCfg({ mode: 'ffa', bots: 3 }); hub.deliver();
-  A.startMatch(2); tick([A], [], 120, hub);
+  readyGuests(hub);  A.startMatch(2); tick([A], [], 120, hub);
   const D2 = new TA.Net(hub.join('D', 'Deniz'));
   D2.enter(); hub.deliver();
   tick([A, D2], [], 30, hub);
@@ -94,7 +99,7 @@ test('maç bitince host sonucu yazar, lobiye dönüş herkesi lobiye alır', () 
   const A = new TA.Net(hub.join('A', 'A')); const B = new TA.Net(hub.join('B', 'B'));
   A.enter(); B.enter(); hub.deliver();
   A.setCfg({ mode: 'ffa', bots: 0, limit: 10 }); hub.deliver();
-  A.startMatch(1); tick([A, B], [], 30, hub);
+  readyGuests(hub);  A.startMatch(1); tick([A, B], [], 30, hub);
   A.world.end({ draw: true });
   tick([A, B], [], 5, hub);
   assert.equal(hub.state.phase, 'ended');
@@ -110,7 +115,7 @@ test('sekme dönüşünde istemci resync ister, kopan oyuncunun girişi sıfırl
   const na = new TA.Net(gA); const nb = new TA.Net(gB);
   na.enter(); nb.enter(); hub.deliver();
   na.setCfg({ mode: 'ffa', map: 'foundry', bots: 0 }); hub.deliver();
-  na.startMatch(7); tick([na, nb], [], 10, hub);
+  readyGuests(hub);  na.startMatch(7); tick([na, nb], [], 10, hub);
   assert.ok(nb.world, 'istemci dünyayı aldı');
 
   // İstemci hareket girişi yollar
@@ -148,4 +153,25 @@ test('SDK 1.0.3 kopyası güncel ve rooms.report destekliyor', async () => {
   await sdk.init({ languages: { default: 'tr', supported: ['tr'] }, manifest: false });
   const res = await sdk.rooms.report('p2');
   assert.equal(res.ok, true);
+});
+
+test('hazır olmayan bağlı misafir varken maç başlamaz; kopuk misafir engellemez; tek başına başlatılabilir', () => {
+  const hub = makeHub();
+  const A = new TA.Net(hub.join('A', 'A')); const B = new TA.Net(hub.join('B', 'B'));
+  A.enter(); B.enter(); hub.deliver();
+  assert.equal(A.allReady(), false);
+  assert.equal(A.startMatch(1), false, 'hazır olmayan misafir varken başlamamalı');
+  assert.equal(A.world, null);
+  const pb = hub.players.find((p) => p.id === 'B');
+  pb.connected = false;
+  assert.equal(A.allReady(), true, 'kopuk misafir engellemez');
+  pb.connected = true;
+  B.setMy('ready', true); hub.deliver();
+  assert.equal(A.allReady(), true);
+  assert.equal(A.startMatch(1), true);
+  assert.ok(A.world);
+  A.endToLobby(); hub.deliver();
+  hub.leave('B'); hub.deliver();
+  assert.equal(A.allReady(), true, 'tek başına / botlarla başlatılabilir');
+  assert.equal(A.startMatch(2), true);
 });
