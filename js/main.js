@@ -120,24 +120,25 @@
     });
   }
   var previewCanvases = [];
-  function classCards(container, current, onPick, compact) {
+  function classCards(container, info, current, onPick) {
     clear(container);
     previewCanvases = previewCanvases.filter(function (p) { return document.body.contains(p.cv); });
     D.CLASS_IDS.forEach(function (id) {
-      var bars = UI.classBars(id);
       var cv = el('canvas', { class: 'cls-prev', width: 120, height: 120, 'aria-hidden': 'true' });
-      var barEl = function (k) { return el('div', { class: 'bar' }, [el('span', { text: t('stat.' + k) }), el('i', {}, [el('b', { style: { width: Math.round(bars[k] * 100) + '%' } })])]); };
-      var body = [cv, el('div', { class: 'cls-info' }, [
-        el('b', { text: t('cls.' + id + '.name') }),
-        compact ? null : el('small', { text: t('cls.' + id + '.desc') }),
-        compact ? null : el('div', { class: 'bars' }, ['armor', 'speed', 'power', 'bounce'].map(barEl)),
-        el('small', { class: 'ab-line', text: t('ab.' + D.CLASSES[id].ability) }),
-      ])];
+      var body = [cv, el('b', { text: t('cls.' + id + '.name') })];
       var b = el('button', { type: 'button', class: 'cls-card' + (id === current ? ' on' : ''), 'aria-pressed': String(id === current) }, body);
       b.addEventListener('click', function () { sound.play('click'); onPick(id); });
       container.appendChild(b);
       previewCanvases.push({ cv: cv, cls: id });
     });
+    // Seçili sınıfın açıklaması ve değerleri kartların altında, tek yerde
+    var bars = UI.classBars(current);
+    clear(info);
+    info.appendChild(el('p', { text: t('cls.' + current + '.desc') }));
+    info.appendChild(el('p', { text: t('ab.' + D.CLASSES[current].ability) }));
+    info.appendChild(el('div', { class: 'bars' }, ['armor', 'speed', 'power', 'bounce'].map(function (k) {
+      return el('div', { class: 'bar' }, [el('span', { text: t('stat.' + k) }), el('i', {}, [el('b', { style: { width: Math.round(bars[k] * 100) + '%' } })])]);
+    })));
   }
   function fillSelect(sel, items, value) {
     clear(sel);
@@ -158,7 +159,7 @@
     segment($('mode-seg'), modeItems(false), mode, function (m) { settings.mode = m; settings.limit = null; saveSettings(); renderSetup(); });
     $('mode-desc').textContent = t('mode.' + mode + 'Desc');
     mapCards($('map-list'), settings.map, function (id) { settings.map = id; saveSettings(); renderSetup(); });
-    classCards($('class-list'), settings.cls, function (id) { settings.cls = id; saveSettings(); renderSetup(); });
+    classCards($('class-list'), $('class-info'), settings.cls, function (id) { settings.cls = id; saveSettings(); renderSetup(); });
     var maxBots = 7;
     fillSelect($('bots'), Array.from({ length: maxBots }, function (_, i) { return { v: i + 1, label: String(i + 1) }; }), Math.min(maxBots, Math.max(1, settings.bots)));
     $('bots').closest('.field').hidden = mode === 'waves';
@@ -167,6 +168,7 @@
     var M = D.MODES[mode];
     fillSelect($('limit'), limitItems(mode), settings.limit != null && M.limits.indexOf(settings.limit) >= 0 ? settings.limit : M.defLimit);
     $('limit-field').hidden = mode === 'waves';
+    previewAttract(settings.map, settings.cls);
   }
   $('bots').addEventListener('change', function () { settings.bots = +$('bots').value; saveSettings(); });
   $('diff').addEventListener('change', function () { settings.diff = $('diff').value; saveSettings(); });
@@ -282,6 +284,7 @@
   }
 
   function beginMatchView(world) {
+    attract = null;
     renderer.setWorld(world);
     paused = false; closeOverlay('pause'); closeOverlay('results'); closeOverlays();
     show('game');
@@ -346,7 +349,6 @@
   G.on('kicked', function () { if (net) { toast(t('toast.kicked')); disposeNet(); endSession(true); } });
 
   function enterRoom() {
-    stopAttract();
     if (net) net.dispose();
     net = new TA.Net(G, {
       lobby: function () { if (!session) renderRoom(); },
@@ -403,6 +405,7 @@
     if (!net) return;
     $('room-code').textContent = G.rooms.code || '';
     var players = G.rooms.players; var host = G.rooms.hostId; var me = G.rooms.me;
+    if (!session) previewAttract(net.cfg.map);
     var cfg = net.cfg; var isHost = net.isHost; var M = D.MODES[cfg.mode] || D.MODES.team;
     var ul = clear($('room-players'));
     players.forEach(function (p) {
@@ -423,7 +426,7 @@
     segment($('team-seg'), [{ id: 'auto', label: t('team.auto') }, { id: 0, label: t('team.red') }, { id: 1, label: t('team.blue') }],
       myState.team === 0 || myState.team === 1 ? myState.team : 'auto',
       function (id) { net.setMy('team', id === 'auto' ? null : id); });
-    classCards($('room-classes'), myState.cls || settings.cls, function (id) { settings.cls = id; saveSettings(); net.setMy('cls', id); }, true);
+    classCards($('room-classes'), $('room-class-info'), myState.cls || settings.cls, function (id) { settings.cls = id; saveSettings(); net.setMy('cls', id); });
     $('room-host-hint').textContent = isHost ? t('room.hostHint') : t('room.guestHint');
     segment($('room-mode-seg'), D.MODE_IDS.map(function (m) { return { id: m, label: t('mode.' + m), disabled: !isHost }; }), cfg.mode, function (m) { net.setCfg({ mode: m, limit: null }); });
     mapCards($('room-maps'), cfg.map, function (id) { if (isHost) net.setCfg({ map: id }); }, true);
@@ -434,6 +437,7 @@
     fillSelect($('room-limit'), limitItems(cfg.mode), cfg.limit != null ? cfg.limit : M.defLimit);
     $('room-limit').disabled = !isHost; $('room-limit').closest('.field').hidden = cfg.mode === 'waves';
     $('room-ready').textContent = myState.ready ? t('room.unready') : t('room.ready');
+    $('room-ready').classList.toggle('primary', !isHost && !myState.ready); // misafirin ana eylemi
     $('room-start').hidden = !isHost;
     var allReady = net.allReady();
     $('room-start').textContent = t('room.start');
@@ -577,10 +581,9 @@
       $('hud-hp').className = 'hp-fill ' + (k > 0.5 ? 'ok' : k > 0.25 ? 'warn' : 'bad');
       $('hud-hp-txt').textContent = Math.max(0, Math.ceil(me.hp)) + ' / ' + me.maxHp;
       var C = D.CLASSES[me.cls]; var cd = Math.max(0, me.abCd);
-      var ring = $('hud-ab-ring'); var circ = 2 * Math.PI * 17;
-      ring.style.strokeDasharray = circ; ring.style.strokeDashoffset = (circ * (cd / C.abilityCd)).toFixed(1);
+      $('hud-ab-ring').style.width = (100 * (1 - Math.min(1, cd / C.abilityCd))).toFixed(1) + '%';
       $('hud-ab').classList.toggle('ready', cd <= 0);
-      $('hud-ab-txt').textContent = cd > 0 ? String(Math.ceil(cd)) : t('abShort.' + C.ability);
+      $('hud-ab-txt').textContent = t('abShort.' + C.ability) + (cd > 0 ? ' ' + Math.ceil(cd) : '');
       var bl = clear($('hud-buffs'));
       Object.keys(me.buffs || {}).forEach(function (b) { bl.appendChild(el('li', { style: { borderColor: TA.Renderer.PU_COLORS[b] } }, [el('span', { text: t('pu.' + b) }), el('small', { text: Math.ceil(me.buffs[b]) + 's' })])); });
       if (me.shield > 0) bl.appendChild(el('li', { style: { borderColor: TA.Renderer.PU_COLORS.shield } }, [el('span', { text: t('pu.shield') }), el('small', { text: Math.ceil(me.shield) + 's' })]));
@@ -681,7 +684,7 @@
     $('res-again').hidden = online && !(net && net.isHost);
     $('res-lobby').hidden = !online || !(net && net.isHost);
     $('res-menu').textContent = online ? t('room.leave') : t('results.menu');
-    if (online && !(net && net.isHost)) $('res-sub').textContent = sub + (sub ? ' · ' : '') + t('results.waitHost');
+    if (online && !(net && net.isHost)) { var wh = t('results.waitHost'); $('res-sub').textContent = sub ? sub + ' · ' + wh : wh.charAt(0).toLocaleUpperCase(G.i18n.lang) + wh.slice(1); }
     openOverlay('results');
   }
   $('res-again').addEventListener('click', function () {
@@ -694,14 +697,34 @@
 
   // ------------------------------------------------------------------ arka plan: menüde botlar oynar
   var attract = null;
-  function startAttract() {
-    var map = D.MAP_IDS[Math.floor(Math.random() * D.MAP_IDS.length)];
+  function startAttract(map, cls) {
+    map = map || D.MAP_IDS[Math.floor(Math.random() * D.MAP_IDS.length)];
     var w = new TA.World({ map: map, mode: 'ffa', limit: 999, timeLimit: 0, countdown: 0, seed: Date.now() & 0xffff });
-    for (var i = 0; i < 6; i++) w.addPlayer({ pid: 'a' + i, name: '', bot: true, cls: D.CLASS_IDS[i % 4], diff: 'normal' });
-    attract = { world: w, acc: 0 };
+    for (var i = 0; i < 6; i++) w.addPlayer({ pid: 'a' + i, name: '', bot: true, cls: !i && cls ? cls : D.CLASS_IDS[i % 4], diff: 'normal' });
+    attract = { world: w, acc: 0, map: map, cls: cls, star: 0 };
     renderer.setWorld(w);
   }
-  function stopAttract() { attract = null; }
+  /** Kurulumda ve odada sahne seçilen haritayı (ve sınıfı) gösterir. */
+  function previewAttract(map, cls) {
+    if (session || !attract && $('menu').hidden && $('setup').hidden && $('room').hidden) return;
+    if (!attract || attract.map !== map || cls && attract.cls !== cls) startAttract(map, cls);
+  }
+  /** Menü yüzeyinin açıkta bıraktığı alan: geniş ekranda sağ taraf, telefonda üst taraf. */
+  function sceneArea() {
+    var w = renderer.w, h = renderer.h;
+    var stacked = w <= 700 || (w <= 1000 && h > w);
+    if (!$('room').hidden) return { x: 0, y: 0, w: w, h: h };
+    if (stacked) return { x: 0, y: 0, w: w, h: h * 0.27 + w * 0.2493 };
+    var wrap = $($('setup').hidden ? 'menu' : 'setup').querySelector('.side-wrap').getBoundingClientRect();
+    var x = Math.max(0, Math.min(w * 0.7, wrap.right - h * 0.06));
+    return { x: x, y: 0, w: w - x, h: h };
+  }
+  /** Menüde izlenen tank: vurulursa sıradaki canlı tanka geçilir. */
+  function attractStar() {
+    var ts = attract.world.tanks; var s = ts[attract.star];
+    if (!s || !s.alive) { for (var i = 0; i < ts.length; i++) if (ts[i].alive) { attract.star = i; s = ts[i]; break; } }
+    return s && s.alive ? s : null;
+  }
 
   // ------------------------------------------------------------------ ana döngü
   var last = performance.now();
@@ -740,9 +763,10 @@
       var keep = renderer.opts.shake; renderer.opts.shake = 0;
       renderer.handleEvents(evs, -1);
       renderer.opts.shake = keep;
-      renderer.render(dt, { me: -1, names: false, spectate: true });
+      renderer.render(dt, { me: -1, names: false, spectate: true, area: sceneArea(), focus: attractStar() });
     } else {
-      var g = canvas.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#06080d'; g.fillRect(0, 0, canvas.width, canvas.height);
+      if (!$('room').hidden && net) previewAttract(net.cfg.map); // maçtan odaya dönünce sahne yeniden kurulur
+      var g = canvas.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0b0b0d'; g.fillRect(0, 0, canvas.width, canvas.height);
     }
     // Menüdeki tank önizlemeleri
     if (!session) previewCanvases.forEach(function (p) { if (p.cv.offsetParent) { if (p.cv.width !== p.cv.clientWidth * 2 && p.cv.clientWidth) { p.cv.width = p.cv.clientWidth * 2; p.cv.height = p.cv.clientHeight * 2; } TA.Renderer.drawPreview(p.cv, p.cls, renderer.tankColor({ team: 0 }), now / 1000); } });

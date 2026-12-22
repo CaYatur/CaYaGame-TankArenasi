@@ -315,8 +315,10 @@
   };
 
   // ------------------------------------------------------------------ kare
-  R.camera = function (focus) {
+  R.camera = function (focus, area) {
     var w = this.world; var vw = this.w, vh = this.h;
+    this.cam.ox = vw / 2; this.cam.oy = vh / 2;
+    if (area) return this.areaCamera(focus, area);
     var fit = Math.min(vw / w.map.width, vh / w.map.height);
     var minS = Math.min(0.62, Math.max(0.42, Math.min(vw, vh) / 600));
     var s, cx, cy;
@@ -334,14 +336,27 @@
     return this.cam;
   };
 
+  /** Menü sahnesi: haritanın bir parçası verilen alanı boşluksuz doldurur ve izlenen tankı yavaşça takip eder. */
+  R.areaCamera = function (focus, a) {
+    var m = this.world.map, c = this.cam;
+    var s = Math.max(a.w / (m.width * 0.72), a.h / (m.height * 0.72), 0.62);
+    var hw = a.w / 2 / s, hh = a.h / 2 / s;
+    var fx = U.clamp(focus ? focus.rx : m.width / 2, hw, m.width - hw), fy = U.clamp(focus ? focus.ry : m.height / 2, hh, m.height - hh);
+    var k = this.areaWorld === this.world && Math.abs(c.s - s) < 1e-6 && !this.opts.reduced ? 0.02 : 1;
+    if (this.opts.reduced) { fx = m.width / 2; fy = m.height / 2; }
+    this.areaWorld = this.world;
+    c.x = U.lerp(c.x, fx, k); c.y = U.lerp(c.y, fy, k); c.s = s; c.ox = a.x + a.w / 2; c.oy = a.y + a.h / 2;
+    return c;
+  };
+
   /** Ekran noktasını dünya noktasına çevirir (fare nişanı için). */
   R.toWorld = function (sx, sy) {
     var c = this.cam;
-    return { x: (sx - this.w / 2) / c.s + c.x, y: (sy - this.h / 2) / c.s + c.y };
+    return { x: (sx - c.ox) / c.s + c.x, y: (sy - c.oy) / c.s + c.y };
   };
   R.toScreen = function (x, y) {
     var c = this.cam;
-    return { x: (x - c.x) * c.s + this.w / 2, y: (y - c.y) * c.s + this.h / 2 };
+    return { x: (x - c.x) * c.s + c.ox, y: (y - c.y) * c.s + c.oy };
   };
 
   /**
@@ -358,19 +373,17 @@
       else { var seen = {}; w.dirtyTiles.forEach(function (i) { if (!seen[i]) { seen[i] = 1; self.redrawAround(i); } }); }
       w.dirtyTiles = [];
     }
-    var cam = this.camera(me && me.alive ? { x: me.rx, y: me.ry } : null);
+    var cam = this.camera(me && me.alive ? { x: me.rx, y: me.ry } : view.focus || null, view.area);
     // Ekran sarsıntısı
     this.trauma = Math.max(0, this.trauma - dt * 1.6);
     var sh = this.trauma * this.trauma * 14;
     var sx = sh ? (Math.random() - 0.5) * 2 * sh : 0, sy = sh ? (Math.random() - 0.5) * 2 * sh : 0;
 
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    g.fillStyle = '#06080d'; g.fillRect(0, 0, this.w, this.h);
+    g.fillStyle = '#0b0b0d'; g.fillRect(0, 0, this.w, this.h);
     g.save();
-    g.translate(this.w / 2 + sx, this.h / 2 + sy); g.scale(cam.s, cam.s); g.translate(-cam.x, -cam.y);
+    g.translate(cam.ox + sx, cam.oy + sy); g.scale(cam.s, cam.s); g.translate(-cam.x, -cam.y);
 
-    // Arena çerçevesi ışığı
-    g.fillStyle = 'rgba(220,38,38,0.06)'; g.fillRect(-10, -10, w.map.width + 20, w.map.height + 20);
     g.drawImage(this.mapLayer, 0, 0);
     // Lekeler zamanla solar
     this.decalFade += dt;
@@ -651,15 +664,17 @@
     var y = t.ry - C.radius - 16;
     var wbar = 34;
     g.save();
-    g.fillStyle = 'rgba(6,8,13,0.7)'; g.fillRect(t.rx - wbar / 2 - 1, y - 1, wbar + 2, 5);
+    g.fillStyle = 'rgba(11,11,13,0.8)'; g.fillRect(t.rx - wbar / 2 - 1, y - 1, wbar + 2, 5);
     var k = U.clamp(t.hp / t.maxHp, 0, 1);
     g.fillStyle = k > 0.5 ? '#34d399' : k > 0.25 ? '#fbbf24' : '#ef4444';
     g.fillRect(t.rx - wbar / 2, y, wbar * k, 3);
     if (!mine) {
-      g.font = '600 10px Geist, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
-      var name = t.name || view.botName || 'Bot';
-      g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillText(name, t.rx + 1, y - 2);
-      g.fillStyle = this.tankColor(t); g.fillText(name, t.rx, y - 3);
+      // Düz ad etiketi: koyu zemin, solda tankın rengi
+      g.font = '600 12px Geist, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+      var name = t.name || view.botName || 'Bot'; var tw = g.measureText(name).width || 30; var lx = t.rx - (tw + 13) / 2;
+      g.fillStyle = 'rgba(11,11,13,0.8)'; g.fillRect(lx, y - 20, tw + 13, 17);
+      g.fillStyle = this.tankColor(t); g.fillRect(lx, y - 20, 3, 17);
+      g.fillStyle = '#ffffff'; g.fillText(name, lx + 8, y - 11);
     }
     g.restore();
   };
@@ -815,7 +830,7 @@
     var r = new Renderer({ getContext: function () { return g; } });
     r.time = time; r.opts.reduced = true;
     r.tankColor = function () { return color; };
-    g.save(); g.translate(w / 2, h / 2); g.scale(1.6, 1.6);
+    g.save(); g.translate(w / 2, h / 2); g.scale(h / 50, h / 50); // namlu ucu da sığar
     r.drawTankShadow(g, fake); r.drawTank(g, fake, false);
     g.restore();
   };

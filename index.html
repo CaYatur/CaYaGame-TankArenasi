@@ -32,19 +32,29 @@
   </section>
 
   <!-- Ana menü -->
-  <section id="menu" class="screen" hidden>
-    <div class="menu-wrap">
+  <section id="menu" class="screen side" hidden>
+    <div class="side-wrap">
       <header class="brand">
-        <img src="assets/img/icon-128.png" alt="" width="64" height="64" class="brand-mark">
-        <div>
-          <h1 data-i18n="title">Tank Arenası</h1>
-          <p class="tagline" data-i18n="tagline">Sektir, kır, kazan.</p>
-        </div>
+        <img src="assets/img/icon-128.png" alt="" width="40" height="40" class="brand-mark">
+        <svg class="wordmark" viewBox="0 0 287.34 36.78" role="img" aria-label="CaYaDev"><g class="wm-red"><polygon points="47.33 0 34.18 8.71 8.62 8.71 8.62 29.55 34.07 29.55 47.33 36.7 0 36.7 0 0 47.33 0"/><polygon points="133.16 .05 115.25 21.85 112.95 36.78 107.85 36.78 104.27 21.85 83.58 .05 90.78 .05 109.93 16.85 125.95 .05 133.16 .05"/><path d="M84.34,18.89l-1.61-4.21L77.14,0h-19.22l-3.9,15.61-1.11,4.43-4.17,16.65h4.94l6.86-13.08,6.16,2.88h4.22l6.17-3.5,9.1,13.7h4.94l-6.79-17.81ZM68.81,20.5l-5.65-1.87,4.87-9.3,5.97,8.99-5.19,2.17Z"/><path d="M165.49,18.89l-1.61-4.21L158.29,0h-19.22l-3.9,15.61-1.11,4.43-4.17,16.65h4.94l6.86-13.08,6.16,2.88h4.22l6.17-3.5,9.1,13.7h4.94l-6.79-17.81ZM149.96,20.5l-5.65-1.87,4.87-9.3,5.97,8.99-5.19,2.17Z"/></g><g class="wm-ink"><path d="M246.93,0l21.5,22.56,13.19-21.51L287.34,0l-17.23,36.69h-3.35L241.21,0h5.72Z"/><path d="M184.93,32.42l15.99-15.72-22.52-12.42L177.15,0l33.84,15.45v2.51l-24.77,18.74-1.3-4.28Z"/><polygon points="174.93 0 166.64 0 178.65 36.78 184.39 36.7 174.93 0"/><polygon points="243.91 36.7 227.66 36.7 221.91 36.78 209.91 0 218.19 0 218.19 .01 239.17 0 237.85 3.22 219.83 6.36 222.09 15.13 237.15 15.13 237.38 19.11 223.73 21.48 226.04 30.41 241.59 33.12 243.91 36.7"/></g></svg>
         <label class="lang-pick"><span class="sr-only" data-i18n="menu.language">Dil</span><select id="lang"></select></label>
       </header>
-
-      <div class="me-card card">
-        <img id="me-avatar" alt="" width="52" height="52">
+      <div class="hero-text">
+        <h1 data-i18n="title">Tank Arenası</h1>
+        <p class="tagline" data-i18n="tagline">Sektir, kır, kazan.</p>
+      </div>
+      <nav class="menu-grid">
+        <button class="tile primary" data-go="single" data-i18n="menu.single">Botlara karşı</button>
+        <button class="tile" data-go="online" data-i18n="menu.online">Çevrimiçi oyna</button>
+        <div class="links">
+          <button class="link" data-go="waves" data-i18n="menu.waves">Dalga savunması</button>
+          <button class="link" data-go="help" data-i18n="menu.help">Nasıl oynanır</button>
+          <button class="link" data-go="progress" data-i18n="menu.progress">Başarımlar</button>
+          <button class="link" data-go="settings" data-i18n="menu.settings">Ayarlar</button>
+        </div>
+      </nav>
+      <div class="me-card">
+        <img id="me-avatar" alt="" width="44" height="44">
         <div class="me-info">
           <b id="me-name"></b>
           <small id="me-stats"></small>
@@ -55,46 +65,33 @@
         </div>
         <a href="#" id="sign-in" class="pill" hidden data-i18n="signIn">Giriş yap</a>
       </div>
-
-      <nav class="menu-grid">
-        <button class="tile primary" data-go="single"><b data-i18n="menu.single">Botlara karşı</b><small data-i18n="menu.singleHint">Kip, harita ve sınıf seç</small></button>
-        <button class="tile" data-go="online"><b data-i18n="menu.online">Çevrimiçi oyna</b><small data-i18n="menu.onlineHint">Oda kur ya da katıl, en çok 8 kişi</small></button>
-        <button class="tile" data-go="waves"><b data-i18n="menu.waves">Dalga savunması</b><small data-i18n="menu.wavesHint">Gittikçe zorlaşan bot dalgaları</small></button>
-        <button class="tile" data-go="help"><b data-i18n="menu.help">Nasıl oynanır</b><small data-i18n="menu.helpHint">Denetimler ve mekanikler</small></button>
-        <button class="tile" data-go="progress"><b data-i18n="menu.progress">Başarımlar</b><small data-i18n="menu.progressHint">Rozetler ve skor tablosu</small></button>
-        <button class="tile" data-go="settings"><b data-i18n="menu.settings">Ayarlar</b><small data-i18n="menu.settingsHint">Ses, sarsıntı, görüntü</small></button>
-      </nav>
-      <p class="hint center" data-i18n="menu.footer">Klavye + fare, oyun kolu ya da dokunmatik</p>
     </div>
   </section>
 
   <!-- Maç kurulumu (tek oyunculu) -->
-  <section id="setup" class="screen" hidden>
-    <div class="panel wide">
-      <header class="panel-head"><button class="icon-btn" data-back aria-label="Geri" data-i18n-attr="aria-label:back">‹</button><h2 data-i18n="setup.title">Maç kur</h2></header>
-      <div class="setup-grid">
-        <div>
-          <h3 data-i18n="setup.mode">Kip</h3>
-          <div class="seg" id="mode-seg"></div>
-          <p class="hint" id="mode-desc"></p>
-          <h3 data-i18n="setup.map">Harita</h3>
-          <div class="maps" id="map-list"></div>
-          <div class="row-2">
-            <label class="field"><span data-i18n="setup.bots">Bot sayısı</span><select id="bots"></select></label>
-            <label class="field"><span data-i18n="setup.difficulty">Zorluk</span><select id="diff">
-              <option value="easy" data-i18n="diff.easy">Kolay</option>
-              <option value="normal" data-i18n="diff.normal">Orta</option>
-              <option value="hard" data-i18n="diff.hard">Zor</option>
-            </select></label>
-            <label class="field" id="limit-field"><span data-i18n="setup.limit">Hedef</span><select id="limit"></select></label>
-          </div>
-        </div>
-        <div>
-          <h3 data-i18n="setup.class">Tank sınıfı</h3>
-          <div class="classes" id="class-list"></div>
+  <section id="setup" class="screen side" hidden>
+    <div class="side-wrap solid">
+      <div>
+        <header class="panel-head"><button class="icon-btn" data-back aria-label="Geri" data-i18n-attr="aria-label:back"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 data-i18n="setup.title">Maç kur</h2></header>
+        <h3 data-i18n="setup.mode">Kip</h3>
+        <div class="seg" id="mode-seg"></div>
+        <p class="hint" id="mode-desc"></p>
+        <h3 data-i18n="setup.map">Harita</h3>
+        <div class="maps" id="map-list"></div>
+        <h3 data-i18n="setup.class">Tank sınıfı</h3>
+        <div class="classes" id="class-list"></div>
+        <div class="cls-detail" id="class-info" aria-live="polite"></div>
+        <div class="row-2">
+          <label class="field"><span data-i18n="setup.bots">Bot sayısı</span><select id="bots"></select></label>
+          <label class="field"><span data-i18n="setup.difficulty">Zorluk</span><select id="diff">
+            <option value="easy" data-i18n="diff.easy">Kolay</option>
+            <option value="normal" data-i18n="diff.normal">Orta</option>
+            <option value="hard" data-i18n="diff.hard">Zor</option>
+          </select></label>
+          <label class="field" id="limit-field"><span data-i18n="setup.limit">Hedef</span><select id="limit"></select></label>
         </div>
       </div>
-      <footer class="panel-foot"><button class="btn primary big" id="start-single" data-i18n="setup.start">Başla</button></footer>
+      <footer class="side-foot"><button class="btn primary big" id="start-single" data-i18n="setup.start">Başla</button></footer>
     </div>
   </section>
 
@@ -102,7 +99,7 @@
   <section id="room" class="screen" hidden>
     <div class="panel wide">
       <header class="panel-head">
-        <button class="icon-btn" id="room-leave" aria-label="Odadan çık" data-i18n-attr="aria-label:room.leave">‹</button>
+        <button class="icon-btn" id="room-leave" aria-label="Odadan çık" data-i18n-attr="aria-label:room.leave"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <h2><span data-i18n="room.title">Oda</span> <code id="room-code"></code></h2>
         <button class="btn small" id="room-invite" data-i18n="room.invite">Davet bağlantısı</button>
       </header>
@@ -115,7 +112,8 @@
             <div class="seg" id="team-seg"></div>
           </div>
           <h3 data-i18n="setup.class">Tank sınıfı</h3>
-          <div class="classes compact" id="room-classes"></div>
+          <div class="classes" id="room-classes"></div>
+          <div class="cls-detail" id="room-class-info" aria-live="polite"></div>
         </div>
         <div>
           <h3 data-i18n="room.settings">Maç ayarları</h3>
@@ -149,14 +147,14 @@
     <ul class="feed" id="hud-feed" aria-live="polite"></ul>
     <div class="hud-bottom">
       <div class="vitals">
-        <div class="hp"><div class="hp-fill" id="hud-hp"></div><span id="hud-hp-txt"></span></div>
-        <div class="ability" id="hud-ab"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" class="ring-bg"/><circle cx="20" cy="20" r="17" class="ring" id="hud-ab-ring"/></svg><span id="hud-ab-txt"></span></div>
+        <div class="hp"><span id="hud-hp-txt"></span><div class="hp-bar"><div class="hp-fill" id="hud-hp"></div></div></div>
+        <div class="ability" id="hud-ab"><span id="hud-ab-txt"></span><div class="ab-bar"><i id="hud-ab-ring"></i></div></div>
         <ul class="buffs" id="hud-buffs"></ul>
       </div>
     </div>
     <div class="banner" id="hud-banner" hidden></div>
     <div class="respawn" id="hud-respawn" hidden></div>
-    <button class="icon-btn pause-btn" id="pause-btn" aria-label="Duraklat" data-i18n-attr="aria-label:pause.title">❚❚</button>
+    <button class="icon-btn pause-btn" id="pause-btn" aria-label="Duraklat" data-i18n-attr="aria-label:pause.title"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="3" y="2.5" width="3.4" height="11"/><rect x="9.6" y="2.5" width="3.4" height="11"/></svg></button>
     <div class="touch" id="touch" hidden>
       <div class="stick" id="stick-move"><div class="knob"></div></div>
       <div class="stick aim" id="stick-aim"><div class="knob"></div></div>
@@ -204,7 +202,7 @@
   <!-- Ayarlar -->
   <section id="settings" class="overlay" hidden>
     <div class="panel narrow">
-      <header class="panel-head"><button class="icon-btn" data-close aria-label="Kapat" data-i18n-attr="aria-label:close">‹</button><h2 data-i18n="menu.settings">Ayarlar</h2></header>
+      <header class="panel-head"><button class="icon-btn" data-close aria-label="Kapat" data-i18n-attr="aria-label:close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 data-i18n="menu.settings">Ayarlar</h2></header>
       <label class="field range"><span data-i18n="settings.volume">Ses düzeyi</span><input type="range" id="set-vol" min="0" max="100"></label>
       <label class="check"><input type="checkbox" id="set-engine"><span data-i18n="settings.engine">Motor sesi</span></label>
       <label class="field range"><span data-i18n="settings.shake">Ekran sarsıntısı</span><input type="range" id="set-shake" min="0" max="100"></label>
@@ -221,7 +219,7 @@
   <!-- Nasıl oynanır -->
   <section id="help" class="overlay" hidden>
     <div class="panel">
-      <header class="panel-head"><button class="icon-btn" data-close aria-label="Kapat" data-i18n-attr="aria-label:close">‹</button><h2 data-i18n="menu.help">Nasıl oynanır</h2></header>
+      <header class="panel-head"><button class="icon-btn" data-close aria-label="Kapat" data-i18n-attr="aria-label:close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 data-i18n="menu.help">Nasıl oynanır</h2></header>
       <div class="help" id="help-body"></div>
     </div>
   </section>
@@ -229,7 +227,7 @@
   <!-- Başarımlar ve skor -->
   <section id="progress" class="overlay" hidden>
     <div class="panel">
-      <header class="panel-head"><button class="icon-btn" data-close aria-label="Kapat" data-i18n-attr="aria-label:close">‹</button><h2 data-i18n="menu.progress">Başarımlar</h2></header>
+      <header class="panel-head"><button class="icon-btn" data-close aria-label="Kapat" data-i18n-attr="aria-label:close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 data-i18n="menu.progress">Başarımlar</h2></header>
       <div class="seg" id="board-seg"></div>
       <ol class="top" id="top-list"></ol>
       <h3 data-i18n="progress.badges">Rozetler</h3>

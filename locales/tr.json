@@ -13,18 +13,11 @@
     "saveName": "Kaydet",
     "stats": "{wins} galibiyet · {kills} vuruş · {matches} maç",
     "single": "Botlara karşı",
-    "singleHint": "Kip, harita ve sınıf seç",
     "online": "Çevrimiçi oyna",
-    "onlineHint": "Oda kur ya da katıl, en çok 8 kişi",
     "waves": "Dalga savunması",
-    "wavesHint": "Gittikçe zorlaşan bot dalgaları",
     "help": "Nasıl oynanır",
-    "helpHint": "Denetimler ve mekanikler",
     "progress": "Başarımlar",
-    "progressHint": "Rozetler ve skor tablosu",
-    "settings": "Ayarlar",
-    "settingsHint": "Ses, sarsıntı, görüntü",
-    "footer": "Klavye + fare, oyun kolu ya da dokunmatik"
+    "settings": "Ayarlar"
   },
   "setup": {
     "title": "Maç kur",
@@ -88,10 +81,10 @@
     "mine": "Yetenek: Mayın, arkana bırakır (en çok 3)."
   },
   "abShort": {
-    "dash": "HIZ",
-    "salvo": "YAY",
-    "shield": "KAL",
-    "mine": "MAY"
+    "dash": "Hız",
+    "salvo": "Yaylım",
+    "shield": "Kalkan",
+    "mine": "Mayın"
   },
   "stat": {
     "armor": "Zırh",

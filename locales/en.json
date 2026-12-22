@@ -13,18 +13,11 @@
     "saveName": "Save",
     "stats": "{wins} wins · {kills} kills · {matches} matches",
     "single": "Play vs bots",
-    "singleHint": "Pick a mode, map and class",
     "online": "Play online",
-    "onlineHint": "Create or join a room, up to 8 players",
     "waves": "Wave defense",
-    "wavesHint": "Bot waves that keep getting harder",
     "help": "How to play",
-    "helpHint": "Controls and mechanics",
     "progress": "Achievements",
-    "progressHint": "Badges and leaderboard",
-    "settings": "Settings",
-    "settingsHint": "Sound, shake, graphics",
-    "footer": "Keyboard + mouse, gamepad or touch"
+    "settings": "Settings"
   },
   "setup": {
     "title": "Set up a match",
@@ -88,10 +81,10 @@
     "mine": "Ability: Mine, dropped behind you (up to 3)."
   },
   "abShort": {
-    "dash": "DASH",
-    "salvo": "SALVO",
-    "shield": "SHLD",
-    "mine": "MINE"
+    "dash": "Dash",
+    "salvo": "Salvo",
+    "shield": "Shield",
+    "mine": "Mine"
   },
   "stat": {
     "armor": "Armor",

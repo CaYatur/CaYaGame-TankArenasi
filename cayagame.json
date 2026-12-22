@@ -2,7 +2,7 @@
   "$schema": "https://game.cayadev.com/schema/cayagame-1.json",
   "format": 1,
   "id": "tank-arenasi",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "tr": "Tank Arenası",
     "en": "Tank Arena"
@@ -268,12 +268,18 @@
   "cloudSave": true,
   "media": {
     "icon": "assets/img/icon-512.png",
-    "cover": "assets/img/cover.png",
+    "cover": "assets/img/cover.webp",
+    "screenshots": [
+      "assets/img/shot-1.webp",
+      "assets/img/shot-2.webp",
+      "assets/img/shot-3.webp",
+      "assets/img/shot-4.webp"
+    ],
     "accent": "#dc2626"
   },
   "display": {
     "orientation": "landscape",
-    "background": "#06080d"
+    "background": "#0b0b0d"
   },
   "input": [
     "keyboard",
@@ -307,7 +313,7 @@
   "license": "MIT",
   "homepage": "https://github.com/CaYatur/CaYaGame-TankArenasi",
   "releaseNotes": {
-    "tr": "İlk sürüm: 4 tank sınıfı, 7 güçlendirici, 4 harita, herkes-tek, takım, bölge ve dalga kipleri, botlar, çevrimiçi odalar.",
-    "en": "First release: 4 tank classes, 7 power-ups, 4 maps, free-for-all, team, zone and wave modes, bots and online rooms."
+    "tr": "1.1: arayüz baştan tasarlandı. Menüde ve maç kurarken arena canlı oynanır, seçtiğin harita ve sınıf sahnede görünür. Can, yetenek ve skor göstergeleri sadeleşti, telefonda daha rahat okunur.",
+    "en": "1.1: a redesigned interface. The arena plays live behind the menu and match setup, showing the map and class you pick. Health, ability and score displays are simpler and easier to read on phones."
   }
 }
